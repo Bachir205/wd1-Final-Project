@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Listing - CoinAfrique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/publish.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul>
+                    <li class="logo">
+                        <a href="../index.html" title="CoinAfrique">
+                            <img src="../img/logo.svg" alt="logo">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li>
+                        <button type="button" id="logoutButton" class="logout-button">
+                            Logout
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="publish-container">
+        <div class="publish-header">
+            <h1>Publish Your Listing</h1>
+            <p>Fill in the details to create your advertisement</p>
+        </div>
+
+        <form id="publishForm" class="publish-form">
+            <!-- Image Section - Both Upload and URL -->
+            <div class="form-section">
+                <h2>Product Image</h2>
+                
+                <!-- Tab Selection -->
+                <div class="image-tabs">
+                    <button type="button" class="tab-button active" data-tab="upload">
+                        📤 Upload Image
+                    </button>
+                    <button type="button" class="tab-button" data-tab="url">
+                        🔗 Use Image URL
+                    </button>
+                </div>
+
+                <!-- Upload Tab -->
+                <div class="tab-content active" id="uploadTab">
+                    <div class="image-upload-area">
+                        <div class="upload-box" id="uploadBox">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3". x2="12" y2="15"></line>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <small>PNG, JPG, WEBP up to 5MB</small>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </div>
+                        <div id="imagePreviewUpload" class="image-preview" style="display: none;">
+                            <img id="previewImageUpload" src="" alt="Preview">
+                            <button type="button" id="removeImage" class="remove-image">×</button>
+                        </div>
+                    </div>
+                    <p class="tab-note">⚠️ Note: Requires Firebase Storage (Blaze plan)</p>
+                </div>
+
+                <!-- URL Tab -->
+                <div class="tab-content" id="urlTab">
+                    <div class="image-url-section">
+                        <div class="form-group">
+                            <label for="imageUrl">Image URL</label>
+                            <input 
+                                type="url" 
+                                id="imageUrl" 
+                                name="imageUrl" 
+                                placeholder="https://i.imgur.com/example.jpg"
+                            >
+                            <small>Paste a direct image link from Imgur, Google Drive, or any image hosting</small>
+                        </div>
+                        
+                        <div id="imagePreviewUrl" class="image-preview-url" style="display: none;">
+                            <img id="previewImageUrl" src="" alt="Preview" onerror="handleImageError()">
+                            <p class="preview-label">Preview</p>
+                        </div>
+
+                        <div class="image-help">
+                            <p><strong>Free Image Hosting Services:</strong></p>
+                            <ul>
+                                <li>📸 <a href="https://imgur.com/upload" target="_blank">Imgur</a> - Upload & copy image link</li>
+                                <li>🖼️ <a href="https://postimages.org/" target="_blank">PostImages</a> - Free hosting</li>
+                                <li>🌐 <a href="https://imgbb.com/" target="_blank">ImgBB</a> - Fast & free</li>
+                                <li>☁️ Google Drive - Share image publicly & copy link</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="image-optional-note">💡 Image is optional - A placeholder will be used if none provided</p>
+            </div>
+
+            <!-- Basic Information -->
+            <div class="form-section">
+                <h2>Basic Information</h2>
+                
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        name="title" 
+                        required 
+                        placeholder="e.g., iPhone 13 Pro 256GB"
+                        maxlength="100"
+                    >
+                    <small>Be clear and specific (max 100 characters)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        required 
+                        placeholder="Describe your item: condition, features, reason for selling..."
+                        rows="6"
+                        maxlength="1000"
+                    ></textarea>
+                    <small id="charCount">0 / 1000 characters</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Price (CFA) *</label>
+                        <input 
+                            type="number" 
+                            id="price" 
+                            name="price" 
+                            required 
+                            placeholder="50000"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="vehicles">Vehicles</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion & Beauty</option>
+                            <option value="appliances">Domestic Appliances</option>
+                            <option value="house">For the House</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="services">Services</option>
+                            <option value="children">For Children</option>
+                            <option value="sports">Sport & Leisures</option>
+                            <option value="food">Alimentation</option>
+                            <option value="pets">Pets</option>
+                            <option value="pro_equipment">Pro Equipment</option>
+                            <option value="others">Others</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-section">
+                <h2>Location</h2>
+                
+                <div class="form-group">
+                    <label for="location">City *</label>
+                    <select id="location" name="location" required>
+                        <option value="">Select city</option>
+                        <option value="Dakar">Dakar</option>
+                        <option value="Thies">Thies</option>
+                        <option value="Bambey">Bambey</option>
+                        <option value="Diamniadio">Diamniadio</option>
+                        <option value="Diourbel">Diourbel</option>
+                        <option value="Fatick">Fatick</option>
+                        <option value="Kaffrine">Kaffrine</option>
+                        <option value="Kaolack">Kaolack</option>
+                        <option value="Kebemer">Kebemer</option>
+                        <option value="Kedougou">Kedougou</option>
+                        <option value="Keur Massar">Keur Massar</option>
+                        <option value="Kolda">Kolda</option>
+                        <option value="Louga">Louga</option>
+                        <option value="Matam">Matam</option>
+                        <option value="Mbour">Mbour</option>
+                        <option value="Pikine">Pikine</option>
+                        <option value="Rufisque">Rufisque</option>
+                        <option value="Saint-Louis">Saint-Louis</option>
+                        <option value="Tambacounda">Tambacounda</option>
+                        <option value="Touba">Touba</option>
+                        <option value="Ziguinchor">Ziguinchor</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="form-section">
+                <h2>Contact Information</h2>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number (optional)</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="+221 77 123 45 67"
+                    >
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='dashboard.html'">
+                    Cancel
+                </button>
+                <button type="submit" id="publishButton" class="btn-publish">
+                    Publish Listing
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <p class="copyright">© 2017 - 2025 Copyright CoinAfrique</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+        
+        import { firebaseConfig } from '../js/firebase-config.js';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        let selectedImage = null;
+        let activeTab = 'upload';
+
+        // Check authentication
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tab = button.getAttribute('data-tab');
+                activeTab = tab;
+
+                // Update active states
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(tab + 'Tab').classList.add('active');
+            });
+        });
+
+        // File upload handling
+        const uploadBox = document.getElementById('uploadBox');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreviewUpload = document.getElementById('imagePreviewUpload');
+        const previewImageUpload = document.getElementById('previewImageUpload');
+        const removeImageBtn = document.getElementById('removeImage');
+
+        uploadBox.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    return;
+                }
+                
+                selectedImage = file;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImageUpload.src = e.target.result;
+                    uploadBox.style.display = 'none';
+                    imagePreviewUpload.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeImageBtn.addEventListener('click', () => {
+            selectedImage = null;
+            imageInput.value = '';
+            uploadBox.style.display = 'flex';
+            imagePreviewUpload.style.display = 'none';
+        });
+
+        // URL input handling
+        const imageUrlInput = document.getElementById('imageUrl');
+        const imagePreviewUrl = document.getElementById('imagePreviewUrl');
+        const previewImageUrl = document.getElementById('previewImageUrl');
+
+        imageUrlInput.addEventListener('input', () => {
+            const url = imageUrlInput.value.trim();
+            if (url) {
+                previewImageUrl.src = url;
+                imagePreviewUrl.style.display = 'block';
+            } else {
+                imagePreviewUrl.style.display = 'none';
+            }
+        });
+
+        // Handle image load error
+        window.handleImageError = function() {
+            previewImageUrl.src = 'https://via.placeholder.com/400x300?text=Invalid+Image+URL';
+        };
+
+        // Character counter
+        const descriptionInput = document.getElementById('description');
+        const charCount = document.getElementById('charCount');
+        
+        descriptionInput.addEventListener('input', () => {
+            const count = descriptionInput.value.length;
+            charCount.textContent = `${count} / 1000 characters`;
+        });
+
+        // Form submission
+        const publishForm = document.getElementById('publishForm');
+        const publishButton = document.getElementById('publishButton');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        publishForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            const user = auth.currentUser;
+            if (!user) {
+                errorMessage.textContent = 'You must be logged in to publish.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Get form values
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const price = parseInt(document.getElementById('price').value);
+            const category = document.getElementById('category').value;
+            const location = document.getElementById('location').value;
+            const phone = document.getElementById('phone').value.trim();
+            const imageUrl = document.getElementById('imageUrl').value.trim();
+
+            // Validation
+            if (!title || !description || !price || !category || !location) {
+                errorMessage.textContent = 'Please fill in all required fields.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            publishButton.disabled = true;
+            publishButton.textContent = 'Publishing...';
+
+            try {
+                let finalImageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+
+                // Check which method user chose
+                if (activeTab === 'upload' && selectedImage) {
+                    // Upload to Firebase Storage
+                    try {
+                        const imageRef = ref(storage, `listings/${user.uid}/${Date.now()}_${selectedImage.name}`);
+                        await uploadBytes(imageRef, selectedImage);
+                        finalImageUrl = await getDownloadURL(imageRef);
+                    } catch (storageError) {
+                        console.error('Storage error:', storageError);
+                        // If storage fails, ask if they want to use URL instead
+                        if (!confirm('Image upload failed (Firebase Storage may not be enabled). Use placeholder image instead?')) {
+                            throw storageError;
+                        }
+                    }
+                } else if (activeTab === 'url' && imageUrl) {
+                    // Use provided URL
+                    finalImageUrl = imageUrl;
+                }
+
+                // Create listing document
+                const listingData = {
+                    title,
+                    description,
+                    price,
+                    category,
+                    location,
+                    phone: phone || '',
+                    imageUrl: finalImageUrl,
+                    userId: user.uid,
+                    userEmail: user.email,
+                    userName: user.displayName || 'Anonymous',
+                    createdAt: serverTimestamp(),
+                    status: 'active'
+                };
+
+                await addDoc(collection(db, 'listings'), listingData);
+
+                successMessage.textContent = 'Listing published successfully! Redirecting...';
+                successMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error publishing listing:', error);
+                errorMessage.textContent = 'Error publishing listing: ' + error.message;
+                errorMessage.style.display = 'block';
+                
+                publishButton.disabled = false;
+                publishButton.textContent = 'Publish Listing';
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutButton').addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.href = '../index.html';
+        });
+    </script>
+</body>
+</html>

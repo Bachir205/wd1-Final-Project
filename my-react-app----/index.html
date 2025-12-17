@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinAfrique</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/script.js"></script>
+  
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul>
+                    <li class="logo">
+                        <a href="" title="CoinAfrique">
+                            <img src="src/img/logo.png" alt="logo">
+                        </a>
+                    </li>
+                    <li>
+                        <label for="research"></label>
+                        <input type="search" id="research" name="research" placeholder="Search on CoinAfrique                                                              &#128269;">
+                    </li>
+                    <li>
+                        <a href="">
+
+                            <span>Favoris</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="src/pages/login.html">
+
+                            <span>Log in</span>
+                        </a>
+                    </li>
+                    <li>
+                      <a href="src/pages/publish.html">
+                        <button type="button" id="publish">&#128364; Publish an annonce</button>
+                      </a>  
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="category_list">
+            <div class="category_container">
+                <div class="category">
+                    <a href="">Vehicles & Real estate</a>
+                </div>
+                <div class="category">
+                    <a href="">Electronics & Appliances</a>
+                </div>
+                <div class="category">
+                    <a href="">Fashion, beauty & children's wear</a>
+                </div>
+                <div class="category">
+                    <a href="">Service & Job</a>
+                </div>
+                <div class="category">
+                    <a href="">House & Leisure</a>
+                </div>
+                <div class="category">
+                    <a href="">Others</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="pub">
+
+    </div>
+    <div class="main">
+        <aside>
+            <form action="" id="myform" method="get">
+                <div class="aside1">
+                    <h3>Sort</h3>
+                    <div class="sort">
+                        <label for="Most recent">&#128337; Most recent
+                            <input type="radio" name="" id="">
+                        </label>
+                        <br>
+                        <label for="Price">&#8593; Price
+                            <input type="radio" name="price" id="">
+                        </label>
+                        <br>
+                        <label for="Price">&#8595; Price
+                            <input type="radio" name="price" id="">
+                        </label>
+                        <br>
+                        <div class="divider"></div>
+                        <label for="Professional">Professional
+                            <input type="checkbox" name="professional" id="">
+                        </label>
+                        <br>
+                        <label for="Top">&#11192; Top
+                            <input type="checkbox" name="top" id="">
+                        </label>
+                        <br>
+                    </div>
+
+                </div>
+
+                <div class="aside2">
+                    <h3>localisation</h3>
+                    <p>City</p>
+                    <div class="localisation">
+                        <label for="city">
+                            <select name="city" id="localisation">
+                                <option value="city">Where do you search</option>
+                                <option value="bambey">Bambey</option>
+                                <option value="dakar">Dakar</option>
+                                <option value="diamniadio">Diamniadio</option>
+                                <option value="diourbel">Diourbel</option>
+                                <option value="fatick">Fatick</option>
+                                <option value="kaffrine">Kaffrine</option>
+                                <option value="kaolack">Kaolack</option>
+                                <option value="kebemer">kebemer</option>
+                                <option value="kedougou">Kedougou</option>
+                                <option value="keur_massar">Keur Massar</option>
+                                <option value="kolda">Kolda</option>
+                                <option value="lac_rose">Lac rose</option>
+                                <option value="lompoul">Lompoul</option>
+                                <option value="louga">Louga</option>
+                                <option value="malikounda">Malikounda</option>
+                                <option value="matam">Matam</option>
+                                <option value="mbacke">Mbacke</option>
+                                <option value="mboro">Mboro</option>
+                                <option value="mbour">Mbour</option>
+                                <option value="ndiass">Ndiass</option>
+                                <option value="ngaparou">Ngaparou</option>
+                                <option value="niaga">Ndiaga</option>
+                                <option value="pikine">Pikine</option>
+                                <option value="rufisque">Rufisque</option>
+                                <option value="saint-louis">Saint-Louis</option>
+                                <option value="saly">Saly</option>
+                                <option value="somone">Somone</option>
+                                <option value="tambacounda">Tambacounda</option>
+                                <option value="thies">Thies</option>
+                                <option value="touba">Touuba</option>
+                                <option value="touba_dialao">Touba Dialao</option>
+                                <option value="ziguinchor">Ziguinchor</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="divider"></div>
+                    <h3>Filter</h3>
+                    <p>Category</p>
+                    <div class="filter">
+                        <label for="category">
+                            <select name="category" id="">
+                                <option value="category">All the category</option>
+                                <option value="vehicles">Vehicles</option>
+                                <option value="electronic">Electronic</option>
+                                <option value="fashion & beauty">Fashion & Beauty</option>
+                                <option value="domestic_aplliances">Domestic appliances</option>
+                                <option value="house">For the house</option>
+                                <option value="jobs">Jobs</option>
+                                <option value="services">Services</option>
+                                <option value="child">For the child</option>
+                                <option value="sport & leisures">Sport & Leisures</option>
+                                <option value="alimentation">Alimentation</option>
+                                <option value="pets">Pets</option>
+                                <option value="pro_equipment">Pro equiment</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="divider"></div>
+                    <p>Price</p>
+                    <div class="price">
+                        <input type="number" name="min" id="min_price" placeholder="min">
+                        <input type="number" name="max" id="max_price" placeholder="max">
+                    </div>
+                    <div class="divider"></div>
+                    <p>Option & Service</p>
+                    <div class="option">
+                        <label for="Car Credit">Car Credit
+                            <input type="checkbox" name="car_credit" id="">
+                        </label>
+                        <br>
+                        <label for="Professional">Professional
+                            <input type="checkbox" name="professional" id="">
+                        </label>
+                        <br>
+                        <label for="Top annonce">Top annonce
+                            <input type="checkbox" name="top_annonce" id="">
+                        </label>
+                        <br>
+                        <label for="&#128757; Delivery">Delivery available
+                            <input type="checkbox" name="delivery" id="">
+                        </label>
+                        <br>
+                    </div>
+                    <div class="divider"></div>
+                    <p>Posted less than</p>
+                    <div class="time">
+                        <label for="time">
+                            <select name="" id="">
+                                <option value="Indifferant">Indifferant</option>
+                                <option value="24h">24 hours</option>
+                                <option value="7d">7 days</option>
+                                <option value="30d">30 days</option>
+                            </select>
+                        </label>
+                        <br><br>
+                    </div>
+
+
+                    <button type="submit" id="apply">Apply</button>
+                    <button type="reset" id="reset">Reset</button>
+                </div>
+            </form>
+        </aside>
+
+        <main>
+            <h1 class="c-title">Last ads in Senegal</h1>
+            <div class="card-list">
+                
+            </div>
+        </main>
+    </div>
+
+
+    <!--Footer-->
+    <br><br>
+    <footer>
+        <div class="footer">
+            <div class="footer-info">
+                <div>
+                    <div>
+                        <br>
+                        <label for="country">Change country</label><br>
+                        <select name="country" id="">
+                            <option value="benin">Benin</option>
+                            <option value="burkina faso">Burkina Faso</option>
+                            <option value="cameroon">Cameroon</option>
+                            <option value="congo">Congo</option>
+                            <option value="ivory coast">Ivory Coast</option>
+                            <option value="gabon">Gabon</option>
+                            <option value="guinea">Guinea</option>
+                            <option value="madagascar">Madagascar</option>
+                            <option value="mali">Mali</option>
+                            <option value="niger">Niger</option>
+                            <option value="rdc">RDC</option>
+                            <option value="senegal">Senegal</option>
+                            <option value="togo">Togo</option>
+                        </select>
+                    </div>
+                    <p class="title">About CoinAfrique</p>
+                    <ul>
+                        <li>
+                            <a href="">Who are we ?</a>
+                        </li>
+                        <li>
+                            <a href="">CoinAfrique news</a>
+                        </li>
+                    </ul>
+                    <p class="title">Need help ?</p>
+                    <ul>
+                        <li>
+                            <a href="">How it work ?</a>
+                        </li>
+                        <li>
+                            <a href="">Contact us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="title">Legal information</p>
+                    <ul>
+                        <li>
+                            <a href="">Terms of use</a>
+                        </li>
+                        <li>
+                            <a href="">terms of sales</a>
+                        </li>
+                        <li>
+                            <a href="">Privacy policy</a>
+                        </li>
+                        <li>
+                            <a href="">Posting rule</a>
+                        </li>
+                        <li>
+                            <a href="">Safety tips</a>
+                        </li>
+                    </ul>
+                    <p class="title">Our offers</p>
+                    <ul>
+                        <li>
+                            <a href="">Subscription Plans</a>
+                        </li>
+                        <li>
+                            <a href="">Visibility Packages</a>
+                        </li>
+                        <li>
+                            <a href="">Free Ad Limits</a>
+                        </li>
+                        <li>
+                            <a href="">Car Financing Options</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="title">Car for sale</p>
+                    <ul>
+                        <li>
+                            <a href="">Toyota</a>
+                        </li>
+                        <li>
+                            <a href="">Peugeot</a>
+                        </li>
+                        <li>
+                            <a href="">Renault</a>
+                        </li>
+                        <li>
+                            <a href="">Hyundai</a>
+                        </li>
+                        <li>
+                            <a href="">Citroen</a>
+                        </li>
+                        <li>
+                            <a href="">Ford</a>
+                        </li>
+                        <li>
+                            <a href="">Kia</a>
+                        </li>
+                        <li>
+                            <a href="">Bmw</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="title">Phone for sell</p>
+                    <ul>
+                        <li>
+                            <a href="">Iphone</a>
+                        </li>
+                        <li>
+                            <a href="">Samsung</a>
+                        </li>
+                        <li>
+                            <a href="">Itel</a>
+                        </li>
+                        <li>
+                            <a href="">Tecno</a>
+                        </li>
+                        <li>
+                            <a href="">Huawei</a>
+                        </li>
+                        <li>
+                            <a href="">Infinix</a>
+                        </li>
+                        <li>
+                            <a href="">Lg</a>
+                        </li>
+                        <li>
+                            <a href="">Xiaomi</a>
+                        </li>
+                        <li>
+                            <a href="">Sony</a>
+                        </li>
+                        <li>
+                            <a href="">Nokia</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="title">Classified Ads in Dakar</p>
+                    <ul>
+                        <li>
+                            <a href="">Real estate in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Villas in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Vacation homes in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Offices & Commercial Spaces in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Job offers in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Cars in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Furniture in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Phones in Dakar</a>
+                        </li>
+                        <li>
+                            <a href="">Apartments in Dakar</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="copyright">&#169; 2017 - 2025 Copyright CoinAfrique</p>
+        </div>
+    </footer>
+    
+    <script type="module" src="./src/js/listings.js"></script>
+</body>
+
+</html>

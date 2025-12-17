@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - CoinAfrique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/product-detail.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul>
+                    <li class="logo">
+                        <a href="../index.html" title="CoinAfrique">
+                            <img src="../img/logo.svg" alt="logo">
+                        </a>
+                    </li>
+                    <li>
+                        <input type="search" id="research" name="research" placeholder="Search on CoinAfrique">
+                    </li>
+                    <li>
+                        <a href="favorites.html">Favoris</a>
+                    </li>
+                    <li id="authLink">
+                        <a href="login.html">Log in</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="product-container">
+        <div id="loading" class="loading-state">
+            <p>Loading product details...</p>
+        </div>
+
+        <div id="errorState" class="error-state" style="display: none;">
+            <h2>Product Not Found</h2>
+            <p>This listing may have been removed or doesn't exist.</p>
+            <button onclick="window.location.href='../index.html'" class="btn-primary">
+                Back to Home
+            </button>
+        </div>
+
+        <div id="productContent" class="product-content" style="display: none;">
+            <!-- Product Image -->
+            <div class="product-image">
+                <img id="productImage" src="" alt="Product">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1 id="productTitle"></h1>
+                
+                <div class="price-section">
+                    <span class="price" id="productPrice"></span>
+                </div>
+
+                <div class="meta-info">
+                    <span class="location">📍 <span id="productLocation"></span></span>
+                    <span class="category">🏷️ <span id="productCategory"></span></span>
+                    <span class="date">📅 <span id="productDate"></span></span>
+                </div>
+
+                <div class="description-section">
+                    <h2>Description</h2>
+                    <p id="productDescription"></p>
+                </div>
+
+                <div class="contact-section">
+                    <h2>Contact Seller</h2>
+                    <div class="seller-info">
+                        <p><strong>Name:</strong> <span id="sellerName"></span></p>
+                        <p id="phoneSection" style="display: none;">
+                            <strong>Phone:</strong> <span id="sellerPhone"></span>
+                        </p>
+                        <p><strong>Email:</strong> <span id="sellerEmail"></span></p>
+                    </div>
+                    
+                    <button class="btn-contact" onclick="contactSeller()">
+                        📧 Contact Seller
+                    </button>
+                </div>
+
+                <!-- Favorite Button (for logged-in users) -->
+                <div id="favoriteSection" style="display: none;">
+                    <button id="favoriteButton" class="btn-favorite">
+                        ❤️ Add to Favorites
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <p class="copyright">© 2017 - 2025 Copyright CoinAfrique</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        import { firebaseConfig } from '../js/firebase-config.js';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Get listing ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const listingId = urlParams.get('id');
+
+        if (!listingId) {
+            showError();
+        } else {
+            loadProductDetails(listingId);
+        }
+
+        // Check auth state
+        onAuthStateChanged(auth, (user) => {
+            const authLink = document.getElementById('authLink');
+            if (user) {
+                authLink.innerHTML = '<a href="dashboard.html">Dashboard</a>';
+                document.getElementById('favoriteSection').style.display = 'block';
+            }
+        });
+
+        async function loadProductDetails(id) {
+            const loading = document.getElementById('loading');
+            const errorState = document.getElementById('errorState');
+            const productContent = document.getElementById('productContent');
+
+            try {
+                const docRef = doc(db, 'listings', id);
+                const docSnap = await getDoc(docRef);
+
+                loading.style.display = 'none';
+
+                if (!docSnap.exists()) {
+                    showError();
+                    return;
+                }
+
+                const listing = docSnap.data();
+
+                // Update page title
+                document.title = `${listing.title} - CoinAfrique`;
+
+                // Display product details
+                document.getElementById('productImage').src = listing.imageUrl || 'https://via.placeholder.com/600x400';
+                document.getElementById('productTitle').textContent = listing.title;
+                document.getElementById('productPrice').textContent = formatPrice(listing.price) + ' CFA';
+                document.getElementById('productLocation').textContent = listing.location;
+                document.getElementById('productCategory').textContent = listing.category;
+                document.getElementById('productDescription').textContent = listing.description;
+                document.getElementById('sellerName').textContent = listing.userName || 'Anonymous';
+                document.getElementById('sellerEmail').textContent = listing.userEmail;
+
+                if (listing.phone) {
+                    document.getElementById('phoneSection').style.display = 'block';
+                    document.getElementById('sellerPhone').textContent = listing.phone;
+                }
+
+                // Format date
+                if (listing.createdAt) {
+                    const date = listing.createdAt.toDate ? listing.createdAt.toDate() : new Date(listing.createdAt);
+                    document.getElementById('productDate').textContent = formatDate(date);
+                }
+
+                productContent.style.display = 'grid';
+
+            } catch (error) {
+                console.error('Error loading product:', error);
+                loading.style.display = 'none';
+                showError();
+            }
+        }
+
+        function showError() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('fr-FR').format(price);
+        }
+
+        function formatDate(date) {
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        // Contact seller function
+        window.contactSeller = function() {
+            const email = document.getElementById('sellerEmail').textContent;
+            const title = document.getElementById('productTitle').textContent;
+            const subject = encodeURIComponent(`Interested in: ${title}`);
+            window.location.href = `mailto:${email}?subject=${subject}`;
+        };
+    </script>
+</body>
+</html>

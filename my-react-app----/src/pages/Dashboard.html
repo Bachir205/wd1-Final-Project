@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - CoinAfrique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul>
+                    <li class="logo">
+                        <a href="../../index.html" title="CoinAfrique">
+                            <img src="../img/logo.svg" alt="logo">
+                        </a>
+                    </li>
+                    <li>
+                        <input type="search" id="research" name="research" placeholder="Search on CoinAfrique">
+                    </li>
+                    <li>
+                        <a href="favorites.html">Favoris</a>
+                    </li>
+                    <li>
+                        <a href="#" id="userEmail">My Account</a>
+                    </li>
+                    <li>
+                        <button type="button" id="publishButton" onclick="window.location.href='publish.html'">
+                            &#128364; Publish an annonce
+                        </button>
+                    </li>
+                    <li>
+                        <a href="login.html">
+                            <button type="button" id="logoutButton" class="logout-button">
+                                Logout
+                            </button>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>My Dashboard</h1>
+            <p>Welcome back, <span id="userName">User</span>!</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3 id="totalListings">0</h3>
+                <p>Total Listings</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="activeListings">0</h3>
+                <p>Active Listings</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalFavorites">0</h3>
+                <p>Favorites</p>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="section-header">
+                <h2>My Listings</h2>
+                <button onclick="window.location.href='publish.html'" class="add-button">
+                    + Add New Listing
+                </button>
+            </div>
+
+            <div id="loadingMessage" class="loading-message">
+                Loading your listings...
+            </div>
+
+            <div id="noListingsMessage" class="empty-message" style="display: none;">
+                <p>You don't have any listings yet.</p>
+                <button onclick="window.location.href='publish.html'" class="auth-button">
+                    Create Your First Listing
+                </button>
+            </div>
+
+            <div id="userListings" class="listings-grid">
+                <!-- User's listings will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <p class="copyright">&#169; 2017 - 2025 Copyright CoinAfrique</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, query, where, getDocs, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        import { firebaseConfig } from '../js/firebase-config.js';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Check authentication state
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // User is signed in
+                console.log('User is logged in:', user.uid);
+                
+                // Display user info
+                document.getElementById('userName').textContent = user.displayName || 'User';
+                document.getElementById('userEmail').textContent = user.email;
+
+                // Load user's listings
+                await loadUserListings(user.uid);
+            } else {
+                // User is not signed in, redirect to login
+                console.log('User not logged in, redirecting...');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Load user's listings from Firestore
+        async function loadUserListings(userId) {
+            const loadingMessage = document.getElementById('loadingMessage');
+            const noListingsMessage = document.getElementById('noListingsMessage');
+            const listingsGrid = document.getElementById('userListings');
+
+            try {
+                // Query user's listings
+                const q = query(collection(db, 'listings'), where('userId', '==', userId));
+                const querySnapshot = await getDocs(q);
+
+                loadingMessage.style.display = 'none';
+
+                if (querySnapshot.empty) {
+                    noListingsMessage.style.display = 'block';
+                    document.getElementById('totalListings').textContent = '0';
+                    document.getElementById('activeListings').textContent = '0';
+                    return;
+                }
+
+                // Clear the grid
+                listingsGrid.innerHTML = '';
+
+                // Update stats
+                const totalListings = querySnapshot.size;
+                document.getElementById('totalListings').textContent = totalListings;
+                document.getElementById('activeListings').textContent = totalListings;
+
+                // Display each listing
+                querySnapshot.forEach((docSnapshot) => {
+                    const listing = docSnapshot.data();
+                    const listingId = docSnapshot.id;
+
+                    const listingCard = createListingCard(listing, listingId);
+                    listingsGrid.appendChild(listingCard);
+                });
+
+            } catch (error) {
+                console.error('Error loading listings:', error);
+                loadingMessage.textContent = 'Error loading listings. Please refresh the page.';
+            }
+        }
+
+        // Create listing card HTML
+        function createListingCard(listing, listingId) {
+            const card = document.createElement('div');
+            card.className = 'listing-card';
+            card.innerHTML = `
+                <img src="${listing.imageUrl || 'https://via.placeholder.com/200'}" alt="${listing.title}">
+                <div class="listing-info">
+                    <h3>${listing.title}</h3>
+                    <p class="price">${listing.price} CFA</p>
+                    <p class="location">${listing.location}</p>
+                    <p class="category">${listing.category}</p>
+                    <div class="listing-actions">
+                        <button class="edit-button" onclick="editListing('${listingId}')">Edit</button>
+                        <button class="delete-button" onclick="deleteListing('${listingId}')">Delete</button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Delete listing function
+        window.deleteListing = async function(listingId) {
+            if (!confirm('Are you sure you want to delete this listing?')) {
+                return;
+            }
+
+            try {
+                await deleteDoc(doc(db, 'listings', listingId));
+                alert('Listing deleted successfully!');
+                
+                // Reload listings
+                const user = auth.currentUser;
+                if (user) {
+                    await loadUserListings(user.uid);
+                }
+            } catch (error) {
+                console.error('Error deleting listing:', error);
+                alert('Error deleting listing. Please try again.');
+            }
+        };
+
+        // Edit listing function (to be implemented)
+        window.editListing = function(listingId) {
+            window.location.href = `publish.html?edit=${listingId}`;
+        };
+
+        // Logout functionality
+        document.getElementById('logoutButton').addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                console.log('User signed out');
+                window.location.href = '../index.html';
+            } catch (error) {
+                console.error('Error signing out:', error);
+                alert('Error signing out. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
