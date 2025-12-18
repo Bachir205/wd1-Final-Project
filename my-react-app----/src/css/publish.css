@@ -93,16 +93,6 @@
     font-weight: 600;
 }
 
-.image-optional-note {
-    text-align: center;
-    color: #6f8586;
-    font-size: 14px;
-    margin-top: 20px;
-    padding: 12px;
-    background: #f9f9f9;
-    border-radius: 8px;
-}
-
 /* File Upload */
 .image-upload-area {
     position: relative;
@@ -203,43 +193,6 @@
     color: #6f8586;
     font-size: 14px;
     font-weight: 600;
-}
-
-.image-help {
-    margin-top: 20px;
-    padding: 15px;
-    background: #e8f4f8;
-    border-left: 4px solid #48647a;
-    border-radius: 8px;
-}
-
-.image-help p {
-    color: #48647a;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.image-help ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.image-help li {
-    color: #6f8586;
-    font-size: 14px;
-    margin: 8px 0;
-    padding-left: 5px;
-}
-
-.image-help a {
-    color: #e11058;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.image-help a:hover {
-    text-decoration: underline;
 }
 
 /* Form Groups */

@@ -85,6 +85,16 @@
     background-color: #c10d4a;
 }
 
+.publish{
+    background-color: #e11058;
+    color: white;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+}
 .logout-button {
     background-color: #59595a;
     color: white;

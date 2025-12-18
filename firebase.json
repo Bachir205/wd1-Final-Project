@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": ".",
+    "public": "my-react-app----",
     "ignore": [
       "firebase.json",
       "**/.*",
